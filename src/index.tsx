@@ -365,7 +365,7 @@ app.route('/', pages)
 app.notFound((c) =>
   c.html(
     layout(
-      { title: '페이지를 찾을 수 없습니다', desc: '요청하신 페이지를 찾을 수 없습니다.', path: '/404', noindex: true },
+      { title: '페이지를 찾을 수 없습니다', desc: '요청하신 페이지를 찾을 수 없습니다.', path: c.req.path.startsWith('/admin') ? '/admin/404' : '/404', noindex: true },
       `<section class="relative min-h-screen flex flex-col items-center justify-center text-center px-4 pt-32 pb-20 bg-cream overflow-hidden">
         <div class="absolute -top-24 -right-24 w-[420px] h-[420px] rounded-full bg-gold-400/10 blur-3xl pointer-events-none"></div>
         <p class="idx-num text-[clamp(7rem,22vw,16rem)] leading-none font-black select-none">404</p>
