@@ -5,7 +5,7 @@ import { CLINIC } from '../data/clinic'
 import { blogHubNote } from '../lib/hub-link'
 import { TREATMENTS, getTreatment } from '../data/treatments'
 import { isThinCase, isThinNotice, isThinList, NOINDEX_FOLLOW } from '../lib/thin-content'
-import { isClinicPublishedPost, CLINIC_GENERAL_INFO_NOTE, answerSummary, faqsFromArticleHtml, enhanceArticleImages, flatText, clipSentences, toIso, kstDate, caseAutoSummary, cleanCaseTitle, categoryAliases, treatmentSlugForCategory, procedureId } from '../lib/column-seo'
+import { isClinicPublishedPost, CLINIC_GENERAL_INFO_NOTE, answerSummary, faqsFromArticleHtml, enhanceArticleImages, demoteBodyH1, flatText, clipSentences, toIso, kstDate, caseAutoSummary, cleanCaseTitle, categoryAliases, treatmentSlugForCategory, procedureId } from '../lib/column-seo'
 import type { AppEnv } from '../types'
 
 const content = new Hono<AppEnv>()
@@ -475,7 +475,7 @@ content.get('/blog/:slug', async (c) => {
 <article class="max-w-3xl mx-auto px-5 py-12 blog-content">
   ${summary ? `<div class="answer-box not-prose mb-10 rounded-3xl bg-white border border-ink/8 border-l-4 border-l-gold-500 p-6 sm:p-7"><p class="text-[11px] font-extrabold tracking-[0.2em] uppercase text-gold-600">핵심 답변</p><p class="answer-summary mt-2 text-[15.5px] leading-[1.85] text-ink/80 font-medium">${esc(summary)}</p></div>` : ''}
   ${r.thumbnail_key ? `<img src="${imgUrl(r.thumbnail_key)}" alt="${esc(r.title)}" class="w-full rounded-3xl mb-10" decoding="async" fetchpriority="high">` : ''}
-  ${enhanceArticleImages(r.content_html, r.title, !r.thumbnail_key)}
+  ${enhanceArticleImages(demoteBodyH1(r.content_html), r.title, !r.thumbnail_key)}
   ${blogHubNote(String(r.slug || ''), tx?.name)}
   ${authorBox}
   ${relatedBlock}
@@ -552,7 +552,7 @@ content.get('/notice/:id', async (c) => {
   </div>
 </section>
 <article class="max-w-3xl mx-auto px-5 py-12 blog-content">
-  ${r.content_html}
+  ${demoteBodyH1(r.content_html)}
   ${images.map((k) => `<img src="${imgUrl(k)}" alt="공지 이미지" class="w-full rounded-3xl my-5" loading="lazy" decoding="async">`).join('')}
 </article>`
   const thin = isThinNotice(r)

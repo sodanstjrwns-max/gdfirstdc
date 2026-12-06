@@ -138,6 +138,11 @@ export function faqsFromArticleHtml(html: string): { q: string; a: string }[] {
   return out
 }
 
+/** 본문 원고 속 <h1> → <h2> (페이지 제목 H1 은 템플릿이 하나만 둔다 — 2026-12-06 서치어드바이저 H1 중복) */
+export function demoteBodyH1(html: string): string {
+  return String(html || '').replace(/<(\/?)h1(\b[^>]*)>/gi, '<$1h2$2>')
+}
+
 /** 본문 이미지: alt 없음/'이미지' → 제목 기반, 첫 이미지 외 loading=lazy, decoding=async, contenteditable 제거 */
 export function enhanceArticleImages(html: string, title: string, eagerFirst: boolean): string {
   let n = 0
