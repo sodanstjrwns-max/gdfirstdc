@@ -161,7 +161,7 @@ ${pageHero('AI Symptom Check', '어디가<br><span class="font-disp text-shine">
   });
 })();
 </script>`
-  return c.html(layout({ title: 'AI 증상체크 — 내 증상에 맞는 치과 진료 찾기', desc: '이가 시리거나 잇몸에서 피가 나시나요? 증상을 선택하면 검단퍼스트치과가 알맞은 진료 방향과 실제 치료사례를 안내해 드립니다.', path: '/symptom-check' }, body, { user: c.get('user'), admin: c.get('isAdmin') }))
+  return c.html(layout({ title: 'AI 증상체크 — 내 증상에 맞는 치과 진료 찾기', desc: '이가 시리거나 잇몸에서 피가 나시나요? 치아 통증, 잇몸·치아 상실, 앞니 심미, 턱·습관 증상을 선택하면 검단퍼스트치과가 알맞은 진료 방향과 실제 치료사례를 안내해 드립니다.', path: '/symptom-check' }, body, { user: c.get('user'), admin: c.get('isAdmin') }))
 })
 
 // ============ 사례 미리보기 API (증상체크 연동) ============

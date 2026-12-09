@@ -80,6 +80,7 @@ export function clinicJsonLd(): object {
       streetAddress: '이음5로 80, 검단퍼스트프라자 3층 303~305호',
       addressLocality: '검단구',
       addressRegion: '인천광역시',
+      postalCode: CLINIC.postalCode,
       addressCountry: 'KR',
     },
     geo: { '@type': 'GeoCoordinates', latitude: CLINIC.lat, longitude: CLINIC.lng },

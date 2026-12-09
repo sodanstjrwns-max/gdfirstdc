@@ -84,6 +84,9 @@ html { scroll-behavior: smooth; }
 
 .blog-content h2 { font-size: 1.4rem; font-weight: 800; color: #0a1628; margin: 2rem 0 .8rem; letter-spacing: -.02em; }
 .blog-content h3 { font-size: 1.15rem; font-weight: 700; color: #12365a; margin: 1.5rem 0 .5rem; }
+/* 원고의 제목 단계만 맞춘 것(lib/column-seo.ts fixBodyHeadingLevels) — 모양은 원래 단계 그대로 */
+.blog-content .hk-3 { font-size: 1.15rem; font-weight: 700; color: #12365a; margin: 1.5rem 0 .5rem; letter-spacing: inherit; }
+.blog-content .hk-4, .blog-content .hk-5, .blog-content .hk-6 { font-size: inherit; font-weight: inherit; color: inherit; margin: 0; letter-spacing: inherit; }
 .blog-content p { line-height: 1.9; margin-bottom: 1rem; color: #3d4a5c; }
 .blog-content img { border-radius: 1rem; margin: 1.2rem 0; max-width: 100%; }
 .blog-content ul, .blog-content ol { padding-left: 1.4rem; margin-bottom: 1rem; }

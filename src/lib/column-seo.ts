@@ -143,6 +143,36 @@ export function demoteBodyH1(html: string): string {
   return String(html || '').replace(/<(\/?)h1(\b[^>]*)>/gi, '<$1h2$2>')
 }
 
+/**
+ * 본문 원고의 제목 단계 건너뜀 보정 (2026-12-09 구조 점검 — 페이지 H1 바로 다음에 원고의 h4 인사말·h3 소제목이 오던 것).
+ * 원고(DB)는 그대로 두고 렌더할 때 태그 단계만 맞춘다. 모양은 원래 단계 그대로 — style.css 의 .blog-content .hk-N 이 보정.
+ * demoteBodyH1 뒤에 쓴다(본문에 h1 없음, 페이지 h1 다음이므로 첫 제목은 h2 까지).
+ */
+export function fixBodyHeadingLevels(html: string): string {
+  const src = String(html || '')
+  // 원고가 쓰는 단계를 h2 부터 차례로 당긴다(h3 만 쓰는 글 → 전부 h2). 그래도 남는 건너뜀은 앞 제목 +1 까지로 맞춘다.
+  const used = [...new Set([...src.matchAll(/<h([1-6])\b/gi)].map((x) => Number(x[1])))].sort((a, b) => a - b)
+  const rank = (n: number) => used.indexOf(n) + 2
+  let prev = 1
+  const open: number[] = []
+  return src.replace(/<(\/?)h([1-6])(\b[^>]*)>/gi, (m, close: string, lv: string, attrs: string) => {
+    if (close) {
+      const t = open.pop()
+      return t ? `</h${t}>` : m
+    }
+    const orig = Number(lv)
+    const level = Math.min(orig, rank(orig), prev + 1)
+    prev = level
+    open.push(level)
+    if (level === orig) return m
+    const cls = `hk-${orig}`
+    const a = /\sclass=("[^"]*"|'[^']*')/i.test(attrs)
+      ? attrs.replace(/(\sclass=)(["'])/i, `$1$2${cls} `)
+      : ` class="${cls}"${attrs}`
+    return `<h${level}${a}>`
+  })
+}
+
 /** 본문 이미지: alt 없음/'이미지' → 제목 기반, 첫 이미지 외 loading=lazy, decoding=async, contenteditable 제거 */
 export function enhanceArticleImages(html: string, title: string, eagerFirst: boolean): string {
   let n = 0
@@ -161,13 +191,16 @@ export function enhanceArticleImages(html: string, title: string, eagerFirst: bo
   })
 }
 
-/** D1 CURRENT_TIMESTAMP(UTC 'YYYY-MM-DD HH:MM:SS') → ISO8601(+00:00) */
+/** D1 CURRENT_TIMESTAMP(UTC 'YYYY-MM-DD HH:MM:SS') → ISO8601. 같은 시각을 한국 시간(+09:00)으로 적는다(스키마 날짜 — 2026-12-09). */
 export function toIso(v: string | null | undefined): string | undefined {
   if (!v) return undefined
   const t = String(v).trim()
   if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t
   const iso = t.replace(' ', 'T')
-  return /([zZ]|[+-]\d\d:?\d\d)$/.test(iso) ? iso : `${iso}+00:00`
+  const utc = /([zZ]|[+-]\d\d:?\d\d)$/.test(iso) ? iso : `${iso}+00:00`
+  const d = new Date(utc)
+  if (isNaN(d.getTime())) return utc
+  return `${new Date(d.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 19)}+09:00`
 }
 
 /** UTC 시각 → KST 날짜(YYYY-MM-DD) — 화면 '최종 검토일'·사이트맵 lastmod */

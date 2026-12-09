@@ -1194,7 +1194,7 @@ ${pageHero('Location', '검단 한복판,<br><span class="font-disp text-shine">
     </figure>
   </div>
 </section>`
-  return c.html(layout({ title: '내원안내 · 오시는길 — 아라역 1번 출구, 검단퍼스트프라자 3층', desc: `검단퍼스트치과 오시는 길 — ${CLINIC.address}. 진료시간 월·수·금 09:30~18:30, 화요일 야간진료 09:30~20:30, 토요일 09:30~14:00, 목·일 휴진. 건물 주차장 완비. 예약 문의 ${CLINIC.phone}`, path: '/location' }, body, { user: c.get('user'), admin: c.get('isAdmin') }))
+  return c.html(layout({ title: '내원안내 · 오시는길 — 아라역 1번 출구, 검단퍼스트프라자 3층', desc: `검단퍼스트치과 오시는 길 — ${CLINIC.addressShort}. 진료시간 월·수·금 09:30~18:30, 화요일 야간진료 09:30~20:30, 토요일 09:30~14:00, 목·일 휴진. 건물 주차장 완비. 예약 문의 ${CLINIC.phone}`, path: '/location' }, body, { user: c.get('user'), admin: c.get('isAdmin') }))
 })
 
 // ============ 치료비용 안내 (비급여 수가표) ============
